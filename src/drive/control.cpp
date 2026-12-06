@@ -20,7 +20,7 @@ uint8_t Control::Buttons(uint8_t prev, PID& pidC) {
   bool S = primary.get_digital(E_CONTROLLER_DIGITAL_DOWN);
   bool W = primary.get_digital(E_CONTROLLER_DIGITAL_LEFT);
   */
-  constexpr uint8_t tarC = 3;
+  constexpr uint8_t tarC = 1;
   bool R1 = primary.get_digital(E_CONTROLLER_DIGITAL_R1);
   bool R2 = primary.get_digital(E_CONTROLLER_DIGITAL_R2);
   bool L1 = primary.get_digital(E_CONTROLLER_DIGITAL_L1);
@@ -71,10 +71,10 @@ void Control::Analog(MVs& pMVs, PID& pidH) {
   double strafe = LX;
   double turn = 0;
 
-  pidH.setTarget(RX*0.75);
-  turn = pidH.update(pros::millis(), tracker.imu.get_gyro_rate().z).out;
-  if (fabs(turn) < 60) {turn = 0;}
-  // turn = RX;
+  // pidH.setTarget(RX*0.75);
+  // turn = pidH.update(pros::millis(), tracker.imu.get_gyro_rate().z).out;
+  // if (fabs(turn) < 60) {turn = 0;}
+  turn = RX;
   // eMsg.clearText();
   // eMsg.addText(std::format("in/s: {:.2f}, fwd: {:.2f}, in: {:.2f}", tracker.odom.dy*100.0, fwd, LY*85.0/12000.0));
 

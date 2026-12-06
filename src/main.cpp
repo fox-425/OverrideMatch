@@ -18,10 +18,10 @@
 #define LOG_FILE_PATH "/usd/auton.csv"
 int set = 0;
 
-int8_t M1Port = -1;
-int8_t M2Port = 10;
-int8_t M3Port = 11;
-int8_t M4Port = -20;
+int8_t M1Port = -20;
+int8_t M2Port = 11;
+int8_t M3Port = 1;
+int8_t M4Port = -10;
 int8_t MC1Port = 2;
 int8_t MC2Port = -3;
 int8_t MC3Port = 4;
@@ -75,16 +75,16 @@ void initialize() {
   M2.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
   M3.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
   M4.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
-  MC1.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
-  MC2.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
-  MC3.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
-  MT.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
-  RY.reset_position();
-  RX.reset_position();
-  opt.disable_gesture();
-  opt.set_led_pwm(100);
-  opt.set_integration_time(20);
-  imu.reset(false);
+  // MC1.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+  // MC2.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+  // MC3.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+  // MT.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+  // RY.reset_position();
+  // RX.reset_position();
+  // opt.disable_gesture();
+  // opt.set_led_pwm(100);
+  // opt.set_integration_time(20);
+  // imu.reset(false);
 
   // FILE* auton_file = fopen(LOG_FILE_PATH, "r");
   // if (auton_file != NULL) {
@@ -100,16 +100,16 @@ void initialize() {
   //   }
   // }
 
-  while(imu.is_calibrating()) {
-    pros::delay(10);
-  }
-  while (std::isnan(RX.get_position()) || std::isnan(RY.get_position()) || std::isinf(imu.get_rotation())) {
-    pros::delay(10);
-  }
-  tracker.updateInit();
-  tracker.setPos(0, 0, 0);
-  Printing::init();
-  logger.startLogging();
+  // while(imu.is_calibrating()) {
+  //   pros::delay(10);
+  // }
+  // while (std::isnan(RX.get_position()) || std::isnan(RY.get_position()) || std::isinf(imu.get_rotation())) {
+  //   pros::delay(10);
+  // }
+  // tracker.updateInit();
+  // tracker.setPos(0, 0, 0);
+  // Printing::init();
+  // logger.startLogging();
   pros::delay(50);
   eMsg.clearText();
   eMsg.addText(std::to_string(set));
@@ -156,7 +156,7 @@ void autonomous() {
     Move::MU::cascadeControl();
   });
   // eMsg.clearText();
-  set = 3;
+  set = 4;
   if (set == 0) {
     // eMsg.addText("TEST");
     auton::test();
@@ -286,19 +286,19 @@ void opcontrol() {
   pros::screen::print(E_TEXT_MEDIUM, 1, "%d", pros::millis());
   pros::screen::print(E_TEXT_MEDIUM, 2, "%d", testPID.exitType());
   */
-  chassis.clawT();
-  pros::delay(75);
-  chassis.clawT();
+  // chassis.clawT();
+  // pros::delay(75);
+  // chassis.clawT();
 
-  uint8_t prev = 0;
+  // uint8_t prev = 0;
   MVs pMVs;
-  PID pidC(0.0, 1.5, 0.15, 3.0, false);
+  // PID pidC(0.0, 1.5, 0.15, 3.0, false);
   PID pidH(0.0, 1.0, 0.0, 3.0, false);
   pidH.setExit(0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
   pidH.setIntegral(0.0f, 0.0f);
   while (true) {
     control.Analog(pMVs, pidH);
-    prev = control.Buttons(prev, pidC);
+    // prev = control.Buttons(prev, pidC);
 
     pros::delay(10);
   }

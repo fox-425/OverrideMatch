@@ -65,7 +65,9 @@ namespace auton {
   }
 
   void sec15L_BLUE() {
-    // Move::MU::driveChassis(-1.0, 0, 0);
+    Move::MU::driveChassis(-6.0, 0, 0);
+    pros::delay(50);
+    Move::MU::stopChassis(E_MOTOR_BRAKE_COAST);
     Move::MU::toColor(1, 2000);
     Move::MU::setLevel(1);
     Move::moveToPose(17, 13, 60, 1500, false, true, 1.75, 0.0, 12.0, 0.35, 0.15, 2.0, 4.5, 0.15, 0.4, 100, 300, 4.5, 1, 3, 100, 300);
@@ -92,15 +94,16 @@ namespace auton {
   }
 
   void sec15R_BLUE() {
-    chassis.millivolts(-6000, -6000, -6000, -6000);
-    pros::delay(50);
-    chassis.millivolts(0, 0, 0, 0);
-    Move::MU::toColor(1, 2000);
+    Move::MU::driveChassis(-6.0, 0, 0);
+    // pros::delay(100);
+    // Move::MU::stopChassis(E_MOTOR_BRAKE_COAST);
+    Move::MU::toColor(1, 5000);
     Move::MU::setLevel(1);
     Move::moveToPose(-17, 13, -60, 1500, false, true, 1.75, 0.0, 12.0, 0.35, 0.15, 2.0, 4.5, 0.15, 0.4, 100, 300, 4.5, 1, 3, 100, 300);
-    pros::delay(150);
+    Move::MU::driveChassis(6, 0, 0);
+    pros::delay(250);
     chassis.clawT();
-    pros::delay(100);
+    pros::delay(50);
     Move::MU::driveChassis(4, 6, -3);
     while (Move::MU::getInertialHeading() > -90-45+7.5) {
       pros::delay(10);
